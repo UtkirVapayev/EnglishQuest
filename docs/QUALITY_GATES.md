@@ -31,3 +31,13 @@ A phase is not complete until its checks pass.
 - Database migrations are tested.
 - Text scaling and accessibility labels are checked.
 - Release signing and privacy disclosures are reviewed.
+
+## Persistence gate
+- Complete a course-unit quiz, close the app, reopen it, and confirm the unit remains completed.
+- Confirm the selected CEFR level is restored after app restart.
+- Repeat a completed unit quiz: attempt count increases, best score is retained, and XP is not awarded a second time.
+- Confirm first completion records the submitted score, completion timestamp and one XP reward.
+- Confirm the app can read an empty progress database on first launch.
+
+## Current implementation note
+Course-unit progress and quiz-attempt history are stored in Room. The selected course level and daily study goal are stored in DataStore. The older five-section demo still uses SharedPreferences and is scheduled for migration in a later phase.
