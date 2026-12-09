@@ -7,6 +7,7 @@ on:
       - "EnglishQuest_Android_Starter.zip"
       - ".github/workflows/build-apk.yml"
       - "docs/**"
+      - "patches/**"
 
 permissions:
   contents: read
@@ -31,6 +32,15 @@ jobs:
           test -f EnglishQuest/settings.gradle.kts
           test -f EnglishQuest/app/build.gradle.kts
           test -f EnglishQuest/app/src/main/AndroidManifest.xml
+
+      - name: Apply progress and settings upgrade
+        run: python3 patches/apply_progress_upgrade.py
+
+      - name: Verify upgraded source files
+        run: |
+          test -f EnglishQuest/app/src/main/java/com/englishquest/app/LearningStorage.kt
+          grep -q "EnglishQuestDatabase" EnglishQuest/app/src/main/java/com/englishquest/app/MainActivity.kt
+          grep -q "room-ktx" EnglishQuest/app/build.gradle.kts
 
       - name: Set up Java
         uses: actions/setup-java@v4
