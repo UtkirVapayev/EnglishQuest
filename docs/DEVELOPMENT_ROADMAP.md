@@ -70,4 +70,8 @@ Build an offline-first Android English-learning app for CEFR A1–C1. The app mu
 
 - Development branch created.
 - CI workflow hardened to validate the ZIP archive and expected Android project files before compiling.
-- Application code has not yet been refactored in this phase.
+- Added a Room database for course-unit progress and quiz-attempt history.
+- Added DataStore settings for the selected CEFR level and daily study goal.
+- Connected course quiz completion to persistent progress; XP is awarded once per unit and repeat attempts only update the best score/attempt history.
+- The CI workflow applies the progress upgrade patch after extracting the current project ZIP.
+- APK compilation of this update is pending GitHub Actions verification.
