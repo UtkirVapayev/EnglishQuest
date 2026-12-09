@@ -6,17 +6,31 @@ on:
     paths:
       - "EnglishQuest_Android_Starter.zip"
       - ".github/workflows/build-apk.yml"
+      - "docs/**"
+
+permissions:
+  contents: read
 
 jobs:
   build:
     runs-on: ubuntu-latest
+    timeout-minutes: 30
 
     steps:
-      - name: Download project
+      - name: Checkout source
         uses: actions/checkout@v4
 
-      - name: Extract ZIP
-        run: unzip -q EnglishQuest_Android_Starter.zip
+      - name: Validate project archive
+        run: |
+          test -f EnglishQuest_Android_Starter.zip
+          unzip -tq EnglishQuest_Android_Starter.zip
+
+      - name: Extract Android project
+        run: |
+          unzip -q EnglishQuest_Android_Starter.zip
+          test -f EnglishQuest/settings.gradle.kts
+          test -f EnglishQuest/app/build.gradle.kts
+          test -f EnglishQuest/app/src/main/AndroidManifest.xml
 
       - name: Set up Java
         uses: actions/setup-java@v4
@@ -29,12 +43,14 @@ jobs:
         with:
           gradle-version: "8.9"
 
-      - name: Build APK
+      - name: Build debug APK
         working-directory: EnglishQuest
-        run: gradle assembleDebug
+        run: gradle assembleDebug --stacktrace
 
-      - name: Save APK
+      - name: Upload debug APK
         uses: actions/upload-artifact@v4
         with:
-          name: EnglishQuest-APK
+          name: EnglishQuest-debug-apk
           path: EnglishQuest/app/build/outputs/apk/debug/*.apk
+          if-no-files-found: error
+          retention-days: 14
