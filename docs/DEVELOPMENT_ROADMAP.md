@@ -74,4 +74,8 @@ Build an offline-first Android English-learning app for CEFR A1–C1. The app mu
 - Added DataStore settings for the selected CEFR level and daily study goal.
 - Connected course quiz completion to persistent progress; XP is awarded once per unit and repeat attempts only update the best score/attempt history.
 - The CI workflow applies the progress upgrade patch after extracting the current project ZIP.
-- APK compilation of this update is pending GitHub Actions verification.
+- User manually verified on an Android device that a completed A1 unit quiz, best score, attempt count and XP survive closing and reopening the app.
+- Improved the course catalog list layout so the unit list uses the available screen space and retains bottom scroll padding.
+- Added `docs/CONTENT_QUALITY_STANDARD.md` defining CEFR-aligned outcomes and minimum requirements for all seven lesson components.
+- The next work is to expand and editorially validate unit content, then separate quiz attempts from mastery/completion decisions.
+- The latest UI patch must pass GitHub Actions before a replacement APK is treated as ready.
