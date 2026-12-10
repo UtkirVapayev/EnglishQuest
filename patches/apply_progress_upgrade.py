@@ -106,7 +106,7 @@ private fun CourseCatalogScreen(
         }
         Text(when(level) { "A1" -> "Beginner · Basic everyday English"; "A2" -> "Elementary · Familiar situations"; "B1" -> "Intermediate · Independent communication"; "B2" -> "Upper-intermediate · Complex ideas"; else -> "Advanced · Nuance and precision" }, color = Mint, fontWeight = FontWeight.Bold)
         Text("Progress: $completedForLevel / ${selected.size} units completed", color = White, fontSize = 13.sp)
-        LazyColumn(verticalArrangement = Arrangement.spacedBy(10.dp)) {
+        LazyColumn(modifier = Modifier.weight(1f), contentPadding = PaddingValues(bottom = 16.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
             items(selected) { indexed ->
                 val saved = progress.firstOrNull { it.unitId == indexed.index.toString() }
                 Card(Modifier.fillMaxWidth().clickable { onOpen(indexed.index) }, colors = CardDefaults.cardColors(containerColor = CardBlue), shape = RoundedCornerShape(16.dp)) {
